@@ -160,6 +160,13 @@ CSV는 고치지 않는다. `<프로젝트>/outputs/csv-check/`에 아래 파일
 ! python3 .claude/skills/csv-check/selftest.py
 ```
 
+Windows에서는 `python3` 대신 설치 방법에 맞는 명령을 쓴다.
+
+| 파이썬 설치 방법 | 명령 |
+|---|---|
+| python.org 설치 프로그램 | `! py -3 .claude/skills/csv-check/selftest.py` |
+| Anaconda, Microsoft Store | `! python .claude/skills/csv-check/selftest.py` |
+
 `20/20 통과`가 나오면 된다. 시험은 두 가지다.
 
 | 데이터 | 시험 내용 |
@@ -183,5 +190,6 @@ CSV는 고치지 않는다. `<프로젝트>/outputs/csv-check/`에 아래 파일
 ## 주의
 
 - Python 3.10 이상, pandas, matplotlib(깊게 모드 차트)이 필요하다.
+- Windows에서는 `python3`가 동작하지 않는 경우가 많다. 스킬은 `python3` → `python` → `py -3` 순서로 버전이 실제로 나오는 명령을 찾아 쓴다. 출력과 점검 요약 파일은 운영체제와 상관없이 UTF-8로 쓴다(한글 Windows의 cp949에서 `█` 같은 문자가 깨지지 않게).
 - 키·날짜·연결은 자동 추정이라 틀릴 수 있다. 예: 이름만 같고 뜻이 다른 ID 열을 연결할 수 있다. 확실한 규칙은 `rules_*.py`에 적는다.
 - 스킬을 고친 뒤에는 Claude Code를 다시 시작해야 반영된다.

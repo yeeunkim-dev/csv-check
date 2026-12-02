@@ -18,6 +18,10 @@ from pathlib import Path
 
 import pandas as pd
 
+# 한글 Windows는 출력을 cp949로 내보내 히스토그램의 █ 등에서 UnicodeEncodeError가 난다. 운영체제와 상관없이 UTF-8로 고정한다.
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
+
 HERE = Path(__file__).resolve().parent
 SKILL_PROJECT = HERE.parents[2]  # 프로젝트의 .claude/skills/csv-check/에 설치됐을 때의 프로젝트
 
@@ -335,7 +339,7 @@ def compare(summary):
     if not SUMMARY.exists():
         print("첫 점검이라 비교할 기록이 없음")
         return
-    prev = json.loads(SUMMARY.read_text())
+    prev = json.loads(SUMMARY.read_text(encoding="utf-8"))
     rows = []
     if prev["rows"] != summary["rows"]:
         rows.append(["행 수", f"{prev['rows']:,}", f"{summary['rows']:,}"])
@@ -495,5 +499,5 @@ if __name__ == "__main__":
     compare(summary)
     if "--no-save" not in sys.argv:  # selftest.py는 기록을 남기지 않는다
         OUT.mkdir(parents=True, exist_ok=True)
-        SUMMARY.write_text(json.dumps(summary, ensure_ascii=False, indent=2, default=str))
+        SUMMARY.write_text(json.dumps(summary, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
         print(f"\n점검 요약 저장: `{rel(SUMMARY)}`")

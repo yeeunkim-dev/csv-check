@@ -19,6 +19,9 @@ disable-model-invocation: true
 - 키 열은 규칙 파일에 없으면 값이 모두 다른 ID 열로 추정한다.
 - 규칙 검사는 이 폴더의 `rules_*.py` 중 데이터에 맞는 것이 있을 때만 한다(예: `rules_modumarket.py`). 없으면 생략한다.
 
+0. 파이썬 명령을 정한다. `python3 --version` → `python --version` → `py -3 --version` 순서로 실행해, 처음으로 `Python 3.10` 이상이 나온 명령을 아래 단계의 `python3` 자리에 쓴다. 셋 다 안 되거나 3.10 미만이면 멈추고 사용자에게 알린다.
+   - Windows의 `python3`는 Microsoft Store 안내만 띄우는 가짜 명령일 수 있으므로, 명령이 있는지가 아니라 버전이 실제로 나오는지로 판단한다.
+   - 같은 대화에서 이미 정했으면 다시 확인하지 않는다.
 1. 점검 스크립트를 실행한다. 계산을 직접 새로 짜거나 짐작하지 않는다.
    - 기본: `python3 .claude/skills/csv-check/profile.py <경로>`
    - 깊게: `python3 .claude/skills/csv-check/profile.py <경로> --deep`
@@ -39,7 +42,7 @@ disable-model-invocation: true
 
 ## 스킬을 고친 뒤
 
-`python3 .claude/skills/csv-check/selftest.py`를 돌려 알려진 함정을 모두 찾는지 확인한다. 모두마켓 데이터(유효 주문 7,635행, `qty` ±3,000 등)와, 임시로 만드는 규칙 없는 예시 데이터(이름이 `_ts`가 아닌 날짜, 자동 키 추정, 겹치지 않는 키끼리의 연결)를 함께 시험한다. 새 함정을 발견하면 `selftest.py`의 `CHECKS`에 한 줄 추가한다.
+`python3 .claude/skills/csv-check/selftest.py`를 돌려 알려진 함정을 모두 찾는지 확인한다(`python3`는 0단계에서 정한 명령으로 바꾼다). 모두마켓 데이터(유효 주문 7,635행, `qty` ±3,000 등)와, 임시로 만드는 규칙 없는 예시 데이터(이름이 `_ts`가 아닌 날짜, 자동 키 추정, 겹치지 않는 키끼리의 연결)를 함께 시험한다. 새 함정을 발견하면 `selftest.py`의 `CHECKS`에 한 줄 추가한다.
 
 ## 다른 데이터에 규칙을 넣으려면
 

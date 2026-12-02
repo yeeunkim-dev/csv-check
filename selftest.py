@@ -12,6 +12,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 MODU = HERE.parents[2] / "input" / "data"
+sys.stdout.reconfigure(encoding="utf-8")  # 한글 Windows(cp949)에서도 결과 출력이 깨지지 않게
+sys.stderr.reconfigure(encoding="utf-8")
 
 # (데이터, 파일, 깊게 여부, 출력에 있어야 할 문자열, 이 문자열이 뜻하는 함정)
 CHECKS = [
@@ -50,7 +52,7 @@ SAMPLE = {
 def run(path, deep):
     out = subprocess.run(
         [sys.executable, str(HERE / "profile.py"), str(path), "--no-save"] + (["--deep"] if deep else []),
-        capture_output=True, text=True, check=True,
+        capture_output=True, text=True, encoding="utf-8", check=True,
     )
     return out.stdout
 
